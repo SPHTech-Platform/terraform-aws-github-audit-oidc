@@ -4,8 +4,14 @@ on:
   push:
     branches:
       - main
+permissions:
+  contents: read
 jobs:
   ci:
+    permissions:
+      contents: read
+      pull-requests: read # step-security/changed-files lists PR files
+      security-events: write # upload_sarif: checkov SARIF via codeql-action/upload-sarif
     uses: SPHTech-Platform/reusable-workflows/.github/workflows/terraform.yaml@main
     with:
       upload_sarif: true
